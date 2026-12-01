@@ -1,0 +1,172 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&display=swap');
+
+/* Kiadásfigyelő – pénztári blokk kinézet */
+.kiadas {
+	--papir: #FFFDF7;
+	--tinta: #2A2622;
+	--halvany: #8A8178;
+	--piros: #B3261E;
+	position: relative;
+	max-width: 26rem;
+	margin: 2rem auto 3rem;
+	padding: 1.5rem 1.5rem 1rem;
+	background-color: var(--papir);
+	color: var(--tinta);
+	font-family: 'IBM Plex Mono', monospace;
+	font-size: 0.95rem;
+	text-align: left;
+	/* A box-shadow a fogazott szélt nem követné, a drop-shadow igen */
+	filter: drop-shadow(0 2px 6px rgb(0 0 0 / 0.15));
+}
+
+/* Fogazott alsó szél: lefelé mutató háromszögek sora */
+.kiadas::after {
+	content: '';
+	position: absolute;
+	left: 0;
+	right: 0;
+	top: 100%;
+	height: 8px;
+	background: conic-gradient(from -45deg at 50% 100%, var(--papir) 90deg, transparent 0) 0 0 / 16px 8px repeat-x;
+}
+
+.kiadas-lista {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+/* Egy tétel: bal oldalt név és alatta kategória, jobbra az összeg és a gomb */
+.kiadas-tetel {
+	display: grid;
+	grid-template-columns: 1fr auto auto auto;
+	grid-template-areas:
+		"nev       osszeg szerkesztes torles"
+		"kategoria osszeg szerkesztes torles";
+	column-gap: 0.75rem;
+	align-items: center;
+	padding: 0.6rem 0;
+	border-bottom: 1px dashed var(--halvany);
+}
+
+.kiadas-tetel p {
+	margin: 0;
+}
+
+.tetel-nev {
+	grid-area: nev;
+	font-weight: 600;
+}
+
+.tetel-kategoria {
+	grid-area: kategoria;
+	font-size: 0.75rem;
+	color: var(--halvany);
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+}
+
+/* Egyforma széles számjegyek, hogy az összegek egymás alá igazodjanak */
+.tetel-osszeg {
+	grid-area: osszeg;
+	font-variant-numeric: tabular-nums;
+	text-align: right;
+	white-space: nowrap;
+}
+
+.kiadas button {
+	font: inherit;
+	font-size: 0.8rem;
+	color: var(--tinta);
+	background: transparent;
+	border: 1px solid var(--halvany);
+	border-radius: 2px;
+	padding: 0.2rem 0.5rem;
+	cursor: pointer;
+}
+
+.kiadas button:hover {
+	color: var(--piros);
+	border-color: var(--piros);
+}
+
+.kiadas button:focus-visible {
+	outline: 2px solid var(--tinta);
+	outline-offset: 2px;
+}
+
+.torles-gomb {
+	grid-area: torles;
+}
+
+.szerkesztes-gomb {
+	grid-area: szerkesztes;
+}
+
+/* Szerkesztés módban az űrlap az egész sort elfoglalja:
+   1 / -1 = az első rácsvonaltól az utolsóig */
+.kiadas-tetel > .uj-kiadas {
+	grid-column: 1 / -1;
+	margin-top: 0;
+	padding: 0.5rem 0.75rem 0.75rem;
+	border-top: none;
+	border-left: 3px solid var(--tinta);
+	background: rgb(0 0 0 / 0.03);
+}
+
+.osszes-torles {
+	display: block;
+	margin: 1rem 0 0 auto;
+}
+
+.ures-uzenet {
+	margin: 0;
+	padding: 1.5rem 0;
+	text-align: center;
+	color: var(--halvany);
+}
+
+/* A szűrő a blokk tetején: kis térköz a lista előtt */
+.kiadas > .mezo {
+	margin-bottom: 1rem;
+}
+
+/* Összesítés: kategóriánkénti sorok, alatta a végösszeg */
+.osszesites {
+	margin-top: 1rem;
+	font-size: 0.85rem;
+}
+
+/* Név balra, összeg jobbra, köztük pontozott vezetővonal, mint egy étlapon */
+.osszesites-sor {
+	display: flex;
+	align-items: baseline;
+	gap: 0.4rem;
+	margin: 0.2rem 0;
+	color: var(--halvany);
+}
+
+.osszesites-sor::after {
+	content: '';
+	order: 1;
+	flex: 1;
+	border-bottom: 1px dotted var(--halvany);
+}
+
+.osszesites-sor > span:last-child {
+	order: 2;
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+
+/* Végösszeg: dupla vonal felette, mint a blokk alján */
+.vegosszeg {
+	display: flex;
+	justify-content: space-between;
+	margin: 0.75rem 0 0;
+	padding-top: 0.5rem;
+	border-top: 3px double var(--tinta);
+	font-weight: 600;
+	font-size: 1.05rem;
+	font-variant-numeric: tabular-nums;
+}

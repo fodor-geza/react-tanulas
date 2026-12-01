@@ -1,0 +1,53 @@
+# Kitétel GitHub Pages-re: minden push után a GitHub szervere
+# lefuttatja az ellenőrzéseket, és ha mind zöld, kiteszi az oldalt.
+name: Kitétel GitHub Pages-re
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Egyszerre csak egy kitétel fusson; az újabb push a régebbit leállítja
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  epites:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run test
+      - run: npm run build
+
+      # A GitHub Pages ismeretlen címnél (pl. F5 a /kiadasok oldalon) a 404.html-t adja.
+      # Ha ez az index.html másolata, a React Router megkapja a címet, és a jó oldalt rajzolja ki.
+      - run: cp dist/index.html dist/404.html
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  kitetel:
+    needs: epites
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,28 @@
+/* A projektoldalak közös fejléce: vékony sáv a lap tetején a vissza linkkel.
+   Az index.css #root-ja középre igazít, ezért itt balra rendezzük. */
+.keret-fejlec {
+	display: flex;
+	align-items: center;
+	padding: 0.75rem 1rem;
+	border-bottom: 1px solid var(--border);
+	text-align: left;
+}
+
+.keret-fejlec a {
+	color: var(--text-h);
+	text-decoration: none;
+	font-size: 0.95rem;
+	font-weight: 500;
+	padding: 0.25rem 0.5rem;
+	border-radius: 6px;
+}
+
+.keret-fejlec a:hover {
+	color: var(--accent);
+	background: var(--accent-bg);
+}
+
+.keret-fejlec a:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 2px;
+}

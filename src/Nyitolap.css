@@ -1,0 +1,63 @@
+/* Nyitólap: középre igazított oszlop, a projektek kártyaként egymás alatt.
+   A színeket az index.css változóiból veszi, így sötét módban is jó. */
+.nyitolap {
+	width: min(100%, 40rem);
+	margin: 0 auto;
+	padding: 3rem 1rem 4rem;
+	box-sizing: border-box;
+	text-align: left;
+}
+
+/* Az index.css a gyökéren 18px-hez számolt, rögzített sormagasságot ad (kb. 26px),
+   amit a h1 is örököl. 56px-es betűnél ettől a második sor rácsúszik az elsőre,
+   és belelóg a bekezdésbe. Arányos sormagassággal ez megszűnik. */
+.nyitolap h1 {
+	line-height: 1.1;
+	margin-bottom: 0.75rem;
+}
+
+.nyitolap > p {
+	margin-bottom: 2rem;
+	font-size: 1.05rem;
+}
+
+.nyitolap ul {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: grid;
+	gap: 0.75rem;
+}
+
+/* Az egész kártya kattintható: a link tölti ki a listaelemet */
+.nyitolap li a {
+	display: block;
+	padding: 1rem 1.25rem;
+	border: 1px solid var(--border);
+	border-left: 4px solid var(--accent);
+	border-radius: 8px;
+	color: var(--text-h);
+	text-decoration: none;
+	font-weight: 500;
+	transition: background-color 0.15s, transform 0.15s;
+}
+
+.nyitolap li a:hover {
+	background: var(--accent-bg);
+	transform: translateX(4px);
+}
+
+.nyitolap li a:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.nyitolap li a {
+		transition: none;
+	}
+
+	.nyitolap li a:hover {
+		transform: none;
+	}
+}

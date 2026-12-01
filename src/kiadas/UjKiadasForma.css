@@ -1,0 +1,77 @@
+/* Az új kiadás űrlapja a blokk aljára kerül; a színeket a .kiadas változóiból veszi */
+.uj-kiadas {
+	display: grid;
+	gap: 0.75rem;
+	margin-top: 1.25rem;
+	padding-top: 1rem;
+	border-top: 2px dashed var(--halvany);
+}
+
+.mezo {
+	display: grid;
+	gap: 0.2rem;
+}
+
+.mezo > span {
+	font-size: 0.75rem;
+	color: var(--halvany);
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+}
+
+/* Keret helyett csak alsó vonal, mint egy kitöltendő sor a blokkon */
+.mezo input,
+.mezo select {
+	font: inherit;
+	color: var(--tinta);
+	background: transparent;
+	border: none;
+	border-bottom: 1px solid var(--halvany);
+	border-radius: 0;
+	padding: 0.25rem 0;
+}
+
+.mezo input:focus-visible,
+.mezo select:focus-visible {
+	outline: none;
+	border-bottom: 2px solid var(--tinta);
+	/* A vastagabb vonal ne tolja lejjebb a következő elemet */
+	margin-bottom: -1px;
+}
+
+.mezo-hiba {
+	margin: -0.4rem 0 0;
+	font-size: 0.8rem;
+	color: var(--piros);
+}
+
+/* A .kiadas button általános stílusát írja felül, ezért kell a .kiadas előtag */
+.kiadas .hozzaadas-gomb {
+	margin-top: 0.25rem;
+	padding: 0.5rem;
+	font-size: 0.9rem;
+	font-weight: 600;
+	color: var(--papir);
+	background: var(--tinta);
+	border-color: var(--tinta);
+}
+
+.kiadas .hozzaadas-gomb:hover {
+	color: var(--papir);
+	background: var(--piros);
+	border-color: var(--piros);
+}
+
+.kiadas .hozzaadas-gomb:disabled {
+	opacity: 0.4;
+	cursor: not-allowed;
+	background: var(--tinta);
+	border-color: var(--tinta);
+}
+
+/* Mégse: másodlagos gomb – az általános .kiadas button keretes stílusa marad,
+   csak kitölti a sort, mint a Mentés */
+.kiadas .megse-gomb {
+	padding: 0.45rem;
+	font-size: 0.9rem;
+}

@@ -1,0 +1,191 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Spectral:wght@400;600&display=swap');
+
+.naplo {
+	--papir:#FAFBFC;
+	--racs:	#DCE6F0;
+	--tinta:#1F3A93;
+	--grafit: #2B2F36;
+	--piros: #C8102E;
+	background-color: var(--papir);
+	color: var(--grafit);
+	font-family: 'Spectral', serif;
+	line-height: 1.6;
+	max-width: 64rem;
+	padding: 2rem;
+	text-align: left;
+}
+
+/* A doboz széles (a hero miatt), de a szöveg sorai maradnak olvasható hosszúságúak */
+.naplo > :not(.hero-sav) {
+	max-width: 70ch;
+}
+
+.naplo h1 {
+	font-family: 'Bricolage Grotesque', sans-serif;
+	font-weight: 800;
+	font-size: 3rem;
+	color: var(--tinta);
+}
+
+.naplo h2 {
+	font-family: 'Bricolage Grotesque', sans-serif;
+	font-weight: 800;
+	font-size: 1.5rem;
+	color: var(--tinta);
+}
+
+.naplo-lista {
+	list-style: none;
+	padding: 0;
+}
+
+.naplo-lista li {
+	display: grid;
+	grid-template-columns: 3rem 6rem 1fr auto;
+	gap: 1rem;
+	align-items: baseline;
+}
+
+.javitasiKorok {
+	color: var(--piros);
+}
+
+.sorszam {
+	font-family: 'Bricolage Grotesque', sans-serif;
+	color: var(--tinta);
+}
+
+.datum {
+	font-size: 0.875rem;
+}
+
+.naplo-racs {
+	display: grid;
+	gap: 0;
+	grid-template-columns: repeat(var(--oszlopok), minmax(0, 1fr));
+	grid-template-rows: repeat(var(--sorok), minmax(0, 1fr));
+	aspect-ratio: var(--oszlopok) / var(--sorok);
+	background-color: var(--papir);
+	background-image:	
+		linear-gradient(var(--racs) 1px, transparent 1px),
+		linear-gradient(90deg, var(--racs) 1px, transparent 1px);
+	background-size: calc(100% / var(--oszlopok)) calc(100% / var(--sorok));
+	border-right: 1px solid var(--racs);
+	border-bottom: 1px solid var(--racs);
+}
+
+.honapok {
+	display: grid;
+	grid-template-columns: repeat(var(--oszlopok), minmax(0, 1fr));
+}
+
+.honap {
+	color: var(--grafit);
+	font-size: 0.75rem;
+	white-space: nowrap;
+}
+
+.nap {
+	background-color: var(--tinta);
+	margin: 1px;
+}
+
+.hibak {
+	list-style: none;
+	padding: 0;
+}
+
+.hibak li {
+	display: grid;
+	grid-column: 2;
+}
+
+/* Visszatérő hibák – az egyetlen blokk, ahol a javítópiros főszerepet kap */
+.hibak {
+	list-style: none;
+	padding: 0;
+	margin: 0;
+}
+
+.hibak li {
+	display: grid;
+	grid-template-columns: 1fr auto;
+	column-gap: 1.5rem;
+	align-items: start;
+	padding: 0.75rem 0;
+	border-bottom: 1px solid var(--racs);
+}
+
+.hiba-nev {
+	grid-column: 1;
+	grid-row: 1;
+}
+
+.hibak code {
+	grid-column: 1;
+	grid-row: 2;
+	justify-self: start;
+	font-size: 0.875rem;
+	color: var(--grafit);
+	background-color: var(--racs);
+	padding: 0.1rem 0.4rem;
+	border-radius: 3px;
+}
+
+.strigulak {
+	grid-column: 2;
+	grid-row: 1 / 3;
+	align-self: center;
+	display: flex;
+	gap: 0.5rem;
+}
+
+.strigula {
+	border-left: 3px solid var(--piros);
+	padding-left: 0.25rem;
+	height: 1.75rem;
+	font-size: 0.75rem;
+	line-height: 1;
+	color: var(--piros);
+}
+
+/* Hero: külső rács – bal oldalt a modulfeliratok, felül a hónapok, jobbra lent a kockás füzet */
+.hero-sav {
+	overflow-x: auto;
+	margin: 1.5rem 0 2rem;
+}
+
+.hero {
+	display: grid;
+	grid-template-columns: 1.75rem minmax(0, 1fr);
+	column-gap: 0.25rem;
+	/* mobilon se legyenek a kockák 10px-nél kisebbek – inkább görgessen */
+	min-width: calc(var(--oszlopok) * 10px + 2rem);
+}
+
+.hero .honapok {
+	grid-column: 2;
+	grid-row: 1;
+}
+
+.hero .naplo-racs {
+	grid-column: 2;
+	grid-row: 2;
+}
+
+.modul-feliratok {
+	grid-column: 1;
+	grid-row: 2;
+	display: grid;
+	grid-template-rows: repeat(var(--sorok), minmax(0, 1fr));
+}
+
+.modul-felirat {
+	display: flex;
+	align-items: center;
+	font-family: 'Bricolage Grotesque', sans-serif;
+	font-weight: 600;
+	font-size: 0.625rem;
+	line-height: 1;
+	color: var(--tinta);
+}
