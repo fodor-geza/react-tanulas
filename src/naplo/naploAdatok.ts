@@ -6,6 +6,7 @@ export const honapok: Honap[] = [
 	{ nev: 'szept.', kezdet: new Date('2026-09-01') },
 	{ nev: 'okt.', kezdet: new Date('2026-10-01') },
 	{ nev: 'nov.', kezdet: new Date('2026-11-01') },
+	{ nev: 'dec.', kezdet: new Date('2026-12-01') },
 ]
 
 export const modulok: Modul[] = [
@@ -68,16 +69,17 @@ export const naplo: NaploBejegyzes[] = [
 	{ sorszam: 46, modul: 5, datum: new Date('2026-11-25'), leckeCim: 'Kiadásfigyelő lezárása, Modul 5 ismétlés', javitasiKorok: 2 },
 	{ sorszam: 47, modul: 6, datum: new Date('2026-11-27'), leckeCim: 'TanStack Query: hűtő, useQuery, staleTime', javitasiKorok: 2 },
 	{ sorszam: 48, modul: 6, datum: new Date('2026-11-30'), leckeCim: 'Részletnézet: useMutation, hűtő a tesztekben', javitasiKorok: 9 },
+	{ sorszam: 49, modul: 6, datum: new Date('2026-12-01'), leckeCim: 'Modul 6 lezárása, kitétel GitHub Pages-re', javitasiKorok: 8 },
 ]
 
 // A tanulasi-naplo.md „Hibajavítási folyamat” részeiből. Egy session többször
 // is szerepelhet, ha ott ugyanaz a hibatípus többször előjött.
 export const visszateroHibak: VisszateroHiba[] = [
-	{ nev: 'Korábbi fájlból ottmaradt név', pelda: 'setFelhasznalok(adat)', elofordulasok: [13, 18, 25, 29, 32, 33, 37, 37, 40, 41, 42, 42, 43, 44, 44, 45, 45, 48, 48] },
+	{ nev: 'Korábbi fájlból ottmaradt név', pelda: 'setFelhasznalok(adat)', elofordulasok: [13, 18, 25, 29, 32, 33, 37, 37, 40, 41, 42, 42, 43, 44, 44, 45, 45, 48, 48, 49, 49, 49] },
 	{ nev: 'Függvényhívás átadás helyett', pelda: 'onClick={f()}', elofordulasok: [10, 25, 25, 44] },
 	{ nev: 'A kezdőérték és az összehasonlítás nem illik össze', pelda: "hiba != ''", elofordulasok: [17, 22, 24] },
 	{ nev: 'Idézőjel a backtick helyett', pelda: "'/posts/${id}'", elofordulasok: [15, 25, 31] },
-	{ nev: 'Érvénytelen HTML-beágyazás', pelda: '<p><div>…</div></p>', elofordulasok: [15, 20, 29, 41, 43] },
+	{ nev: 'Érvénytelen HTML-beágyazás', pelda: '<p><div>…</div></p>', elofordulasok: [15, 20, 29, 41, 43, 49] },
 	{ nev: 'A CSS csendben eldobott egy sort', pelda: 'color: tinta;', elofordulasok: [29, 29, 31, 32] },
 	{ nev: 'A gyerek a szülő osztálynevét kapta', pelda: '<span className="honapok">', elofordulasok: [29, 31] },
 ]
